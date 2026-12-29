@@ -122,6 +122,18 @@ class PluginTextCase(unittest.TestCase):
 
         self.assertEqual(MARKDOWN_EXAMPLE_NO_INCLUDES.strip(), result.strip())
 
+    def test_blank_lines_around_snippet_do_not_change_indentation(self):
+        plugin = CodeIncludePlugin()
+        plugin.load_config({})
+        link = "    [foo](Foo.java) lines:1"
+        compact = f"<!--codeinclude-->\n{link}\n<!--/codeinclude-->"
+        spaced = f"<!--codeinclude-->\n\n{link}\n\n<!--/codeinclude-->"
+
+        self.assertEqual(
+            plugin.on_page_markdown(compact, PAGE_EXAMPLE, dict()),
+            plugin.on_page_markdown(spaced, PAGE_EXAMPLE, dict()),
+        )
+
     def test_simple_case_no_selector(self):
         plugin = CodeIncludePlugin()
         plugin.load_config({"title_mode": "legacy_pymdownx.superfences"})
