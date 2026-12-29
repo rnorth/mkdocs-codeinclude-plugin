@@ -29,7 +29,7 @@ RE_END = r"""(?x)
 
 RE_SNIPPET = r"""(?xm)
     ^
-    (?P<leading_space>\s*)
+    (?P<leading_space>[ \t]*)
     \[(?P<title>[^\]]*)\]\((?P<filename>[^)]+)\)
     ([\t\n ]+(?P<params>[\w:-]+))?
     (?P<ignored_trailing_space>\s*)
